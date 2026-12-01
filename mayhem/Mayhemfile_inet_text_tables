@@ -1,0 +1,11 @@
+project: savantenvs/inet
+target: inet_text_tables
+cmds:
+  - cmd: /mayhem/inet_text_tables
+    libfuzzer: true
+    timeout: 5
+    # BER tables run to ~20 KB (largest seed: 20001 bytes); Mayhem's 8192-byte default would truncate them.
+    max_length: 65536
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/inet_text_tables/testsuite

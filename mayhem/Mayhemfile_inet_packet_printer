@@ -1,0 +1,9 @@
+project: savantenvs/inet
+target: inet_packet_printer
+cmds:
+  - cmd: /mayhem/inet_packet_printer
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/inet_packet_printer/testsuite

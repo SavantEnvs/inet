@@ -1,0 +1,9 @@
+project: savantenvs/inet
+target: inet_dissect_ieee80211
+cmds:
+  - cmd: /mayhem/inet_dissect_ieee80211
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/inet_dissect_ieee80211/testsuite
